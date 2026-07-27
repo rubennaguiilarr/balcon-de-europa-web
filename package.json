@@ -68,10 +68,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    // TODO: @lovable.dev/vite-tanstack-config is a Lovable-specific build dependency.
-    // This package provides TanStack Start configuration. To fully remove Lovable,
-    // this dependency should be replaced with a standard Vite + TanStack Start configuration.
-    // Manual review required to ensure build process continues to work.
     "@lovable.dev/vite-tanstack-config": "^2.7.7",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
