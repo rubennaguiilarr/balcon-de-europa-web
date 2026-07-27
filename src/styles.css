@@ -1,0 +1,163 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sea: var(--sea);
+  --color-sea-deep: var(--sea-deep);
+  --color-sand: var(--sand);
+  --color-sand-light: var(--sand-light);
+  --color-olive: var(--olive);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.005 250);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.005 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.005 250);
+
+  /* Azul Mediterráneo #1F5F8B */
+  --primary: oklch(0.48 0.09 240);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Arena #E9DCC8 */
+  --secondary: oklch(0.9 0.03 80);
+  --secondary-foreground: oklch(0.22 0.005 250);
+
+  --muted: oklch(0.96 0.008 80);
+  --muted-foreground: oklch(0.5 0.005 250);
+
+  --accent: oklch(0.9 0.03 80);
+  --accent-foreground: oklch(0.22 0.005 250);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.92 0.008 80);
+  --input: oklch(0.94 0.008 80);
+  --ring: oklch(0.48 0.09 240);
+
+  --sea: oklch(0.48 0.09 240);              /* #1F5F8B */
+  --sea-deep: oklch(0.36 0.08 240);
+  --sand: oklch(0.9 0.03 80);               /* #E9DCC8 */
+  --sand-light: oklch(0.96 0.015 85);
+  --olive: oklch(0.6 0.05 130);             /* #738A5E */
+  --ink: oklch(0.22 0.005 250);             /* #202020 */
+  --ink-soft: oklch(0.5 0.005 250);         /* #666 */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--sea) 25%, transparent);
+    color: var(--ink);
+  }
+}
+
+@utility glass {
+  background: color-mix(in oklab, white 65%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid color-mix(in oklab, white 60%, transparent);
+}
+
+@utility glass-dark {
+  background: color-mix(in oklab, black 30%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid color-mix(in oklab, white 15%, transparent);
+}
+
+@utility soft-shadow {
+  box-shadow:
+    0 1px 2px rgba(20, 40, 60, 0.04),
+    0 10px 30px -12px rgba(20, 40, 60, 0.12);
+}
+
+@utility hover-lift {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(20, 40, 60, 0.05),
+      0 24px 48px -18px rgba(20, 40, 60, 0.22);
+  }
+}
+
+@utility zoom-slow {
+  overflow: hidden;
+  & img {
+    transition: transform 8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  &:hover img {
+    transform: scale(1.08);
+  }
+}
